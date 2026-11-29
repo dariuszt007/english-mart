@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>English Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#eef5f0; --surface:#ffffff; --surface2:#e3efe6; --ink:#17301f; --ink-soft:#3d5747;
+        --line:#c9dccd; --brand:#1e7a46; --brand-dark:#14532d; --brand-soft:#d8eedd;
+        --accent:#e4572e; --accent-soft:#fde3d9; --gold:#f2b705; --gold-soft:#fdf0c3;
+        --good:#1e9e52; --bad:#d63a2f; --shadow:0 4px 14px rgba(20,60,35,.12);
+        --radius:16px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101a14; --surface:#1b2a20; --surface2:#24382b; --ink:#eef7f0; --ink-soft:#b9d2c0;
+          --line:#33503e; --brand:#3fae6a; --brand-dark:#2b7a4b; --brand-soft:#23402e;
+          --accent:#ff7a4d; --accent-soft:#4a2a1e; --gold:#f2b705; --gold-soft:#4a3d10;
+          --good:#4ade80; --bad:#ff7a6e; --shadow:0 4px 14px rgba(0,0,0,.4);
+        }
+      }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito", system-ui, sans-serif; font-size:17px; line-height:1.45;
+      }
+      h1,h2,h3,.fredoka{ font-family:"Fredoka","Nunito",sans-serif; }
+      button{ font-family:inherit; cursor:pointer; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 14px 48px; }
+
+      /* ---------- top bar ---------- */
+      .topbar{
+        display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+        padding:14px 0 6px;
+      }
+      .logo{ display:flex; align-items:center; gap:10px; margin-right:auto; }
+      .logo-badge{
+        width:46px; height:46px; border-radius:12px; background:var(--brand);
+        display:flex; align-items:center; justify-content:center; font-size:26px;
+        box-shadow:var(--shadow);
+      }
+      .logo-name{ font-family:"Fredoka",sans-serif; font-size:26px; font-weight:700; letter-spacing:.3px; line-height:1; }
+      .logo-sub{ font-size:13px; color:var(--ink-soft); font-weight:700; }
+      .lang-switch{ display:flex; background:var(--surface); border:2px solid var(--line); border-radius:999px; overflow:hidden; }
+      .lang-switch button{
+        border:0; background:transparent; color:var(--ink-soft); font-weight:800; font-size:14px;
+        padding:6px 13px; min-height:2.25rem;
+      }
+      .lang-switch button.active{ background:var(--brand); color:#fff; }
+      .admin-btn{
+        border:2px solid var(--line); background:var(--surface); color:var(--ink);
+        border-radius:999px; font-weight:800; font-size:14px; padding:6px 14px;
+      }
+
+      /* ---------- awning ---------- */
+      .awning{
+        height:26px; border-radius:0 0 14px 14px; margin:8px 0 18px;
+        background:repeating-linear-gradient(90deg, var(--accent) 0 34px, #fff 34px 68px);
+        box-shadow:var(--shadow); opacity:.95;
+      }
+      @media (prefers-color-scheme: dark){
+        .awning{ background:repeating-linear-gradient(90deg, var(--accent) 0 34px, #d9e6dc 34px 68px); }
+      }
+
+      /* ---------- generic ---------- */
+      .card{ background:var(--surface); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+      .btn{
+        border:0; border-radius:12px; font-weight:900; font-size:16px; padding:10px 18px;
+        background:var(--brand); color:#fff; box-shadow:var(--shadow);
+      }
+      .btn:active{ transform:translateY(1px); }
+      .btn.secondary{ background:var(--surface); color:var(--ink); border:2px solid var(--line); box-shadow:none; }
+      .btn.accent{ background:var(--accent); }
+      .btn.gold{ background:var(--gold); color:#231a00; }
+      .btn:disabled{ opacity:.45; cursor:default; }
+      .btn.big{ font-size:19px; padding:14px 24px; border-radius:14px; }
+      .muted{ color:var(--ink-soft); }
+      .hidden{ display:none !important; }
+      .view{ animation:fadein .25s ease; }
+      @keyframes fadein{ from{opacity:0} to{opacity:1} }
+      @media (prefers-reduced-motion: reduce){ .view{ animation:none; } }
+
+      /* ---------- home ---------- */
+      .hero{ padding:22px 20px; margin-bottom:16px; }
+      .hero h1{ margin:0 0 8px; font-size:clamp(28px,5vw,40px); line-height:1.1; }
+      .hero p{ margin:0; font-size:17px; color:var(--ink-soft); max-width:640px; }
+      .setup-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+      @media (min-width:760px){ .setup-grid{ grid-template-columns:1fr 1fr; } }
+      .setup-card{ padding:18px; }
+      .setup-card h2{ margin:0 0 4px; font-size:21px; }
+      .setup-card p{ margin:0 0 14px; color:var(--ink-soft); font-size:15px; }
+      .choice-row{ display:flex; gap:10px; flex-wrap:wrap; }
+      .choice{
+        flex:1 1 130px; border:2.5px solid var(--line); background:var(--surface2);
+        border-radius:14px; padding:12px; text-align:left; color:var(--ink);
+      }
+      .choice .big-emoji{ font-size:30px; display:block; margin-bottom:4px; }
+      .choice b{ display:block; font-size:16px; }
+      .choice span{ font-size:13.5px; color:var(--ink-soft); font-weight:700; }
+      .choice.selected{ border-color:var(--brand); background:var(--brand-soft); }
+      .start-row{ margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+
+      .phrases{ margin-top:16px; padding:18px; }
+      .phrases h2{ margin:0 0 12px; font-size:21px; }
+      .phrase-row{
+        display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1.5px dashed var(--line);
+        flex-wrap:wrap;
+      }
+      .phrase-row:first-of-type{ border-top:0; }
+      .phrase-en{ font-weight:900; font-size:16.5px; min-width:220px; flex:1 1 220px; }
+      .phrase-tr{ color:var(--ink-soft); font-weight:700; font-size:14.5px; flex:1 1 200px; }
+      .icon-btn{
+        border:2px solid var(--line); background:var(--surface); border-radius:999px;
+        width:42px; height:42px; font-size:18px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+      }
+
+      /* ---------- game layout ---------- */
+      .game-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+      .score-pill{
+        background:var(--gold-soft); border:2px solid var(--gold); color:var(--ink);
+        border-radius:999px; padding:5px 14px; font-weight:900; font-size:15px;
+      }
+      .turn-pill{
+        background:var(--brand-soft); border:2px solid var(--brand); color:var(--ink);
+        border-radius:999px; padding:5px 14px; font-weight:900; font-size:15px;
+      }
+      .game-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+      @media (min-width:900px){ .game-grid{ grid-template-columns:1.55fr 1fr; align-items:start; } }
+
+      .dialogue{ padding:18px; margin-bottom:16px; }
+      .chat{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; max-height:300px; overflow-y:auto; padding-right:2px; }
+      .bubble{
+        max-width:88%; padding:10px 14px; border-radius:16px; font-weight:700; font-size:16px;
+      }
+      .bubble .who{ display:block; font-size:12px; font-weight:900; letter-spacing:.4px; text-transform:uppercase; opacity:.75; margin-bottom:2px; }
+      .bubble.shopkeeper{ background:var(--brand-soft); align-self:flex-start; border-bottom-left-radius:4px; }
+      .bubble.customer{ background:var(--accent-soft); align-self:flex-end; border-bottom-right-radius:4px; }
+      .bubble.system{ background:var(--surface2); align-self:center; font-size:14px; text-align:center; }
+      .say-box{ border-top:2px dashed var(--line); padding-top:14px; }
+      .say-label{ font-size:13px; font-weight:900; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; }
+      .say-target{ font-size:21px; font-weight:900; line-height:1.35; margin-bottom:4px; }
+      .say-target .w-ok{ color:var(--good); }
+      .say-target .w-bad{ color:var(--bad); text-decoration:underline wavy var(--bad) 1.5px; text-underline-offset:4px; }
+      .say-translation{ color:var(--ink-soft); font-weight:700; font-size:15px; margin-bottom:12px; }
+      .say-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+      .mic-btn{ background:var(--accent); }
+      .mic-btn.listening{ background:var(--bad); animation:pulse 1s infinite; }
+      @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.06);} }
+      @media (prefers-reduced-motion: reduce){ .mic-btn.listening{ animation:none; } }
+      .heard{ margin-top:10px; font-weight:700; }
+      .heard .score{ font-size:20px; font-weight:900; }
+      .feedback{ margin-top:8px; font-weight:800; }
+      .feedback.good{ color:var(--good); } .feedback.mid{ color:#b97e04; } .feedback.bad{ color:var(--bad); }
+      @media (prefers-color-scheme: dark){ .feedback.mid{ color:var(--gold); } }
+
+      .mission{ padding:16px 18px; margin-bottom:16px; border-color:var(--gold); background:var(--gold-soft); }
+      .mission h3{ margin:0 0 8px; font-size:17px; }
+      .mission ul{ margin:0; padding-left:20px; font-weight:800; }
+      .mission li.done{ color:var(--good); text-decoration:line-through; }
+
+      /* shop shelves */
+      .shop{ padding:16px; }
+      .cat-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+      .cat-tab{
+        border:2px solid var(--line); background:var(--surface); color:var(--ink);
+        border-radius:999px; padding:7px 14px; font-weight:800; font-size:14.5px;
+      }
+      .cat-tab.active{ background:var(--brand); border-color:var(--brand); color:#fff; }
+      .product-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px; }
+      .product{
+        border:2px solid var(--line); background:var(--surface); border-radius:14px;
+        padding:10px 6px 8px; text-align:center; color:var(--ink); position:relative;
+      }
+      .product:hover{ border-color:var(--brand); }
+      .product .p-emoji{ font-size:38px; display:block; line-height:1.15; }
+      .product .p-name{ font-weight:900; font-size:14.5px; display:block; }
+      .product .p-tr{ font-size:12px; color:var(--ink-soft); font-weight:700; display:block; }
+      .product .p-price{ font-weight:900; color:var(--brand-dark); font-size:14px; display:block; margin-top:2px; }
+      @media (prefers-color-scheme: dark){ .product .p-price{ color:var(--brand); } }
+      .product .qty-badge{
+        position:absolute; top:6px; right:6px; background:var(--accent); color:#fff;
+        border-radius:999px; min-width:24px; height:24px; font-size:13px; font-weight:900;
+        display:flex; align-items:center; justify-content:center; padding:0 6px;
+      }
+      .product.in-list{ border-color:var(--gold); box-shadow:0 0 0 2px var(--gold-soft); }
+
+      /* basket */
+      .basket{ padding:16px 18px; position:sticky; top:10px; }
+      .basket h3{ margin:0 0 10px; font-size:18px; }
+      .basket-item{ display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1.5px dashed var(--line); font-weight:700; }
+      .basket-item:first-of-type{ border-top:0; }
+      .basket-item .b-emoji{ font-size:22px; }
+      .basket-item .b-name{ flex:1; }
+      .basket-item .b-btns{ display:flex; gap:4px; }
+      .basket-item .b-btns button{
+        width:34px; height:34px; min-height:34px; border-radius:9px; border:2px solid var(--line);
+        background:var(--surface); font-weight:900; font-size:16px; color:var(--ink);
+      }
+      .basket-total{ display:flex; justify-content:space-between; font-weight:900; font-size:18px; border-top:2.5px solid var(--line); padding-top:10px; margin-top:8px; }
+      .basket-empty{ color:var(--ink-soft); font-weight:700; }
+      .money-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+      .money-btn{
+        border:2.5px solid var(--brand); background:var(--brand-soft); color:var(--ink);
+        border-radius:12px; font-weight:900; font-size:16px; padding:10px 14px; flex:1 1 84px;
+      }
+      .money-btn.wrong-pick{ border-color:var(--bad); background:var(--accent-soft); }
+
+      /* practice */
+      .practice-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+      .practice-card{ padding:14px 10px; text-align:center; }
+      .practice-card .p-emoji{ font-size:44px; }
+      .practice-card .p-en{ font-family:"Fredoka",sans-serif; font-size:19px; font-weight:600; display:block; margin-top:2px; }
+      .practice-card .p-trs{ font-size:13px; color:var(--ink-soft); font-weight:700; display:block; margin:2px 0 10px; }
+      .practice-card .row{ display:flex; gap:8px; justify-content:center; }
+      .practice-card .mini-score{ display:block; margin-top:8px; font-weight:900; min-height:22px; }
+
+      /* results */
+      .results{ padding:26px 20px; text-align:center; }
+      .results .stars{ font-size:44px; letter-spacing:6px; margin:6px 0; }
+      .results h2{ margin:0; font-size:30px; }
+      .results .big-score{ font-size:22px; font-weight:900; margin:8px 0 4px; }
+      .results p{ color:var(--ink-soft); font-weight:700; }
+
+      /* admin */
+      .overlay{
+        position:fixed; inset:0; background:rgba(10,20,14,.55); z-index:50;
+        display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:18px 10px;
+      }
+      .modal{ background:var(--surface); color:var(--ink); border-radius:18px; width:100%; max-width:760px; padding:20px; box-shadow:var(--shadow); }
+      .modal h2{ margin:0 0 6px; font-size:23px; }
+      .modal label{ display:block; font-weight:800; font-size:14px; margin:10px 0 4px; }
+      .modal input, .modal select{
+        width:100%; padding:9px 11px; border:2px solid var(--line); border-radius:10px;
+        background:var(--surface); color:var(--ink); font:inherit; font-size:15px;
+      }
+      .modal .row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .modal .row3{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; }
+      @media (max-width:560px){ .modal .row3{ grid-template-columns:1fr 1fr; } }
+      .admin-list{ max-height:320px; overflow-y:auto; border:2px solid var(--line); border-radius:12px; margin-top:12px; }
+      .admin-item{ display:flex; gap:8px; align-items:center; padding:8px 10px; border-top:1.5px dashed var(--line); flex-wrap:wrap; }
+      .admin-item:first-child{ border-top:0; }
+      .admin-item .a-emoji{ font-size:24px; width:34px; text-align:center; }
+      .admin-item input{ width:auto; flex:1 1 90px; padding:6px 8px; font-size:14px; }
+      .admin-item input.a-price{ flex:0 0 76px; }
+      .admin-item .del{ border:2px solid var(--bad); color:var(--bad); background:transparent; border-radius:9px; font-weight:900; padding:4px 10px; }
+      .err{ color:var(--bad); font-weight:800; margin-top:8px; }
+      .ok-note{ color:var(--good); font-weight:800; margin-top:8px; }
+      footer{ text-align:center; color:var(--ink-soft); font-weight:700; font-size:13.5px; padding:10px 0 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="logo">
+          <div class="logo-badge" aria-hidden="true">🛒</div>
+          <div>
+            <div class="logo-name">English Mart</div>
+            <div class="logo-sub" data-i18n="tagline">Learn shopping in English — speak, listen, play!</div>
+          </div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="pl">PL</button>
+          <button type="button" data-lang="ja">日本語</button>
+        </div>
+        <button type="button" class="admin-btn" id="adminOpen">⚙️ <span data-i18n="admin">Administrator</span></button>
+      </header>
+      <div class="awning" aria-hidden="true"></div>
+
+      <!-- ============ HOME ============ -->
+      <main id="view-home" class="view">
+        <section class="card hero">
+          <h1 data-i18n="heroTitle">Welcome to English Mart!</h1>
+          <p data-i18n="heroText">A shopping game where you learn English by doing real shopping: choose products, talk to the shopkeeper, ask about prices and pay. Play alone or with a friend — and practise speaking out loud!</p>
+        </section>
+
+        <div class="setup-grid">
+          <section class="card setup-card">
+            <h2 data-i18n="modeTitle">1. Who is playing?</h2>
+            <p data-i18n="modeText">Two players take turns on one device: one is the customer, the other is the shopkeeper. In a 1-player game the computer plays the other role.</p>
+            <div class="choice-row" id="modeChoices">
+              <button type="button" class="choice selected" data-mode="1">
+                <span class="big-emoji">🧑</span><b data-i18n="mode1">1 player</b><span data-i18n="mode1sub">You + the computer</span>
+              </button>
+              <button type="button" class="choice" data-mode="2">
+                <span class="big-emoji">🧑‍🤝‍🧑</span><b data-i18n="mode2">2 players</b><span data-i18n="mode2sub">Customer + shopkeeper</span>
+              </button>
+            </div>
+            <div id="roleBlock">
+              <h2 style="margin-top:18px" data-i18n="roleTitle">2. Who do you want to be?</h2>
+              <div class="choice-row" id="roleChoices">
+                <button type="button" class="choice selected" data-role="customer">
+                  <span class="big-emoji">🧺</span><b data-i18n="roleCustomer">Customer</b><span data-i18n="roleCustomerSub">You buy things</span>
+                </button>
+                <button type="button" class="choice" data-role="shopkeeper">
+                  <span class="big-emoji">🏪</span><b data-i18n="roleShopkeeper">Shopkeeper</b><span data-i18n="roleShopkeeperSub">You sell things</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card setup-card">
+            <h2 data-i18n="levelTitle">Level</h2>
+            <p data-i18n="levelText">Easy means a short shopping list. Challenge means more products to buy and trickier change to count.</p>
+            <div class="choice-row" id="levelChoices">
+              <button type="button" class="choice selected" data-level="easy">
+                <span class="big-emoji">⭐</span><b data-i18n="levelEasy">Easy</b><span data-i18n="levelEasySub">2 products</span>
+              </button>
+              <button type="button" class="choice" data-level="challenge">
+                <span class="big-emoji">⭐⭐⭐</span><b data-i18n="levelChallenge">Challenge</b><span data-i18n="levelChallengeSub">4 products</span>
+              </button>
+            </div>
+            <div class="start-row">
+              <button type="button" class="btn big" id="startGame">▶ <span data-i18n="start">Start shopping!</span></button>
+              <button type="button" class="btn big secondary" id="openPractice">🎤 <span data-i18n="practice">Practise words</span></button>
+            </div>
+            <p class="muted" style="margin:12px 0 0;font-weight:700;font-size:14px" data-i18n="micNote">For speaking practice you need a microphone. Speech recognition works best in Chrome or Edge.</p>
+          </section>
+        </div>
+
+        <section class="card phrases">
+          <h2 data-i18n="phrasesTitle">Useful phrases in the shop</h2>
+          <div id="phraseList"></div>
+        </section>
+      </main>
+
+      <!-- ============ GAME ============ -->
+      <main id="view-game" class="view hidden">
+        <div class="game-head">
+          <button type="button" class="btn secondary" id="quitGame">← <span data-i18n="back">Back</span></button>
+          <span class="turn-pill" id="turnPill"></span>
+          <span class="score-pill">⭐ <span data-i18n="points">Points</span>: <span id="scoreVal">0</span></span>
+        </div>
+
+        <section class="card mission" id="missionBox">
+          <h3>📝 <span data-i18n="missionTitle">Shopping list — buy these products:</span></h3>
+          <ul id="missionList"></ul>
+        </section>
+
+        <div class="game-grid">
+          <div>
+            <section class="card dialogue">
+              <div class="chat" id="chatBox"></div>
+              <div class="say-box" id="sayBox"></div>
+            </section>
+            <section class="card shop" id="shopBox">
+              <div class="cat-tabs" id="catTabs"></div>
+              <div class="product-grid" id="productGrid"></div>
+            </section>
+            <section class="card results hidden" id="resultsBox"></section>
+          </div>
+          <aside class="card basket" id="basketBox">
+            <h3>🧺 <span data-i18n="basket">Basket</span></h3>
+            <div id="basketItems"></div>
+            <div class="basket-total"><span data-i18n="total">Total</span><span id="basketTotal">$0.00</span></div>
+            <div id="basketAction"></div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- ============ PRACTICE ============ -->
+      <main id="view-practice" class="view hidden">
+        <div class="practice-head">
+          <button type="button" class="btn secondary" id="quitPractice">← <span data-i18n="back">Back</span></button>
+          <h2 style="margin:0" data-i18n="practiceTitle">Say the word out loud!</h2>
+        </div>
+        <p class="muted" style="font-weight:700;margin-top:0" data-i18n="practiceText">Tap 🔊 to hear the word, then tap 🎤 and say it in English. The app listens and scores your pronunciation.</p>
+        <div class="cat-tabs" id="practiceTabs"></div>
+        <div class="product-grid" id="practiceGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+      </main>
+
+      <footer data-i18n="footer">English Mart — a speaking &amp; shopping game for English learners.</footer>
+    </div>
+
+    <!-- ============ ADMIN ============ -->
+    <div class="overlay hidden" id="adminOverlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div id="adminLogin">
+          <h2 id="adminTitle">⚙️ <span data-i18n="adminPanel">Administrator panel</span></h2>
+          <p class="muted" style="font-weight:700" data-i18n="adminLoginText">Enter the administrator password to manage products and prices.</p>
+          <label for="adminPass" data-i18n="password">Password</label>
+          <input type="password" id="adminPass" autocomplete="off" />
+          <div class="err hidden" id="adminErr" data-i18n="wrongPass">Wrong password. Try again.</div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button type="button" class="btn" id="adminLoginBtn" data-i18n="logIn">Log in</button>
+            <button type="button" class="btn secondary" data-close-admin data-i18n="cancel">Cancel</button>
+          </div>
+        </div>
+        <div id="adminMain" class="hidden">
+          <h2>⚙️ <span data-i18n="adminPanel">Administrator panel</span></h2>
+          <p class="muted" style="font-weight:700;margin:4px 0 0" data-i18n="adminText">Edit product names (English / Polish / Japanese), prices and categories. Changes apply to the shop straight away, for this visit.</p>
+          <h3 style="margin:18px 0 0" data-i18n="addProduct">Add a product</h3>
+          <div class="row3">
+            <div><label data-i18n="nameEn">Name (English)</label><input id="npEn" placeholder="pear" /></div>
+            <div><label data-i18n="namePl">Name (Polish)</label><input id="npPl" placeholder="gruszka" /></div>
+            <div><label data-i18n="nameJa">Name (Japanese)</label><input id="npJa" placeholder="なし" /></div>
+          </div>
+          <div class="row3">
+            <div><label data-i18n="emoji">Picture (emoji)</label><input id="npEmoji" placeholder="🍐" maxlength="4" /></div>
+            <div><label data-i18n="price">Price ($)</label><input id="npPrice" type="number" min="0.1" step="0.1" placeholder="1.50" /></div>
+            <div><label data-i18n="category">Category</label><select id="npCat"></select></div>
+          </div>
+          <div class="ok-note hidden" id="adminOk" data-i18n="saved">Saved!</div>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+            <button type="button" class="btn" id="addProductBtn" data-i18n="add">Add product</button>
+            <button type="button" class="btn secondary" id="exportBtn" data-i18n="export">Download products (JSON)</button>
+            <label class="btn secondary" style="display:inline-flex;align-items:center;cursor:pointer">
+              <span data-i18n="import">Load products (JSON)</span>
+              <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <h3 style="margin:20px 0 0" data-i18n="allProducts">All products</h3>
+          <div class="admin-list" id="adminList"></div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button type="button" class="btn secondary" id="resetBtn" data-i18n="reset">Restore original products</button>
+            <button type="button" class="btn" data-close-admin data-i18n="done">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ================= I18N ================= */
+    var I18N = {
+      en: {
+        tagline: "Learn shopping in English — speak, listen, play!",
+        admin: "Administrator", adminPanel: "Administrator panel",
+        heroTitle: "Welcome to English Mart!",
+        heroText: "A shopping game where you learn English by doing real shopping: choose products, talk to the shopkeeper, ask about prices and pay. Play alone or with a friend — and practise speaking out loud!",
+        modeTitle: "1. Who is playing?",
+        modeText: "Two players take turns on one device: one is the customer, the other is the shopkeeper. In a 1-player game the computer plays the other role.",
+        mode1: "1 player", mode1sub: "You + the computer",
+        mode2: "2 players", mode2sub: "Customer + shopkeeper",
+        roleTitle: "2. Who do you want to be?",
+        roleCustomer: "Customer", roleCustomerSub: "You buy things",
+        roleShopkeeper: "Shopkeeper", roleShopkeeperSub: "You sell things",
+        levelTitle: "Level",
+        levelText: "Easy means a short shopping list. Challenge means more products to buy and trickier change to count.",
+        levelEasy: "Easy", levelEasySub: "2 products",
+        levelChallenge: "Challenge", levelChallengeSub: "4 products",
+        start: "Start shopping!", practice: "Practise words",
+        micNote: "For speaking practice you need a microphone. Speech recognition works best in Chrome or Edge.",
+        phrasesTitle: "Useful phrases in the shop",
+        back: "Back", points: "Points",
+        missionTitle: "Shopping list — buy these products:",
+        basket: "Basket", total: "Total",
+        practiceTitle: "Say the word out loud!",
+        practiceText: "Tap 🔊 to hear the word, then tap 🎤 and say it in English. The app listens and scores your pronunciation.",
+        footer: "English Mart — a speaking & shopping game for English learners.",
+        adminLoginText: "Enter the administrator password to manage products and prices.",
+        password: "Password", wrongPass: "Wrong password. Try again.", logIn: "Log in", cancel: "Cancel",
+        adminText: "Edit product names (English / Polish / Japanese), prices and categories. Changes apply to the shop straight away, for this visit.",
+        addProduct: "Add a product", nameEn: "Name (English)", namePl: "Name (Polish)", nameJa: "Name (Japanese)",
+        emoji: "Picture (emoji)", price: "Price ($)", category: "Category", add: "Add product",
+        export: "Download products (JSON)", import: "Load products (JSON)",
+        allProducts: "All products", reset: "Restore original products", done: "Done", saved: "Saved!",
+        del: "Delete",
+        catAll: "All", catFood: "Food & drink", catClothes: "Clothes", catToys: "Toys",
+        catSchool: "School", catTech: "Electronics", catHome: "Home",
+        yourTurn: "Your turn to speak", computerTurn: "Listen to the computer",
+        playerTurn: "Pass the device!", sayIt: "Say it", listen: "Listen", next: "Next →", skip: "Skip",
+        listening: "Listening… speak now!", heardYou: "You said:",
+        great: "Excellent! 🎉", goodJob: "Good job! 👍", tryAgain: "Good try — listen and try once more!",
+        noSpeech: "Speech recognition is not available in this browser. Try Chrome or Edge — or just say the sentence out loud and tap Next.",
+        micDenied: "The microphone is blocked. Allow microphone access in the browser and try again.",
+        basketEmpty: "The basket is empty. Tap products to add them!",
+        readyBtn: "I have everything →",
+        customerChoosing: "The customer is choosing products…",
+        whoCustomer: "Customer", whoShopkeeper: "Shopkeeper", whoComputer: "Computer",
+        turnCustomer: "🧺 Customer's turn", turnShopkeeper: "🏪 Shopkeeper's turn",
+        payPrompt: "Choose how much money to give:",
+        notEnough: "That is not enough money. Choose more!",
+        changePrompt: "The customer paid {paid}. The total is {total}. Choose the correct change:",
+        wrongChange: "Not quite — count again!",
+        wellDone: "Well done!", gameOverText: "You finished the shopping! Your speaking score:",
+        playAgain: "Play again", avgPron: "Average pronunciation",
+        itemsBought: "Products bought", changeOk: "Change counted correctly",
+        starText1: "Good start! Play again and speak a little louder and slower.",
+        starText2: "Very good shopping and speaking!",
+        starText3: "Amazing! You shop and speak like a pro!",
+        sayWord: "Say:",
+        paidLine: "The customer gives {paid}."
+      },
+      pl: {
+        tagline: "Nauka zakupów po angielsku — mów, słuchaj, graj!",
+        admin: "Administrator", adminPanel: "Panel administratora",
+        heroTitle: "Witaj w English Mart!",
+        heroText: "Gra zakupowa, w której uczysz się angielskiego, robiąc prawdziwe zakupy: wybierasz produkty, rozmawiasz ze sprzedawcą, pytasz o ceny i płacisz. Graj sam albo z kolegą — i ćwicz mówienie na głos!",
+        modeTitle: "1. Kto gra?",
+        modeText: "Dwoje graczy gra na zmianę na jednym urządzeniu: jedno jest klientem, drugie sprzedawcą. W grze 1-osobowej drugą rolę gra komputer.",
+        mode1: "1 gracz", mode1sub: "Ty + komputer",
+        mode2: "2 graczy", mode2sub: "Klient + sprzedawca",
+        roleTitle: "2. Kim chcesz być?",
+        roleCustomer: "Klient", roleCustomerSub: "Kupujesz rzeczy",
+        roleShopkeeper: "Sprzedawca", roleShopkeeperSub: "Sprzedajesz rzeczy",
+        levelTitle: "Poziom",
+        levelText: "Łatwy to krótka lista zakupów. Wyzwanie to więcej produktów do kupienia i trudniejsza reszta do policzenia.",
+        levelEasy: "Łatwy", levelEasySub: "2 produkty",
+        levelChallenge: "Wyzwanie", levelChallengeSub: "4 produkty",
+        start: "Zacznij zakupy!", practice: "Ćwicz słówka",
+        micNote: "Do ćwiczenia mówienia potrzebujesz mikrofonu. Rozpoznawanie mowy działa najlepiej w Chrome lub Edge.",
+        phrasesTitle: "Przydatne zwroty w sklepie",
+        back: "Wstecz", points: "Punkty",
+        missionTitle: "Lista zakupów — kup te produkty:",
+        basket: "Koszyk", total: "Razem",
+        practiceTitle: "Powiedz słówko na głos!",
+        practiceText: "Dotknij 🔊, aby usłyszeć słówko, potem dotknij 🎤 i powiedz je po angielsku. Aplikacja posłucha i oceni Twoją wymowę.",
+        footer: "English Mart — gra do mówienia i zakupów dla uczących się angielskiego.",
+        adminLoginText: "Wpisz hasło administratora, aby zarządzać produktami i cenami.",
+        password: "Hasło", wrongPass: "Błędne hasło. Spróbuj jeszcze raz.", logIn: "Zaloguj", cancel: "Anuluj",
+        adminText: "Edytuj nazwy produktów (angielski / polski / japoński), ceny i kategorie. Zmiany działają w sklepie od razu, na czas tej wizyty.",
+        addProduct: "Dodaj produkt", nameEn: "Nazwa (angielski)", namePl: "Nazwa (polski)", nameJa: "Nazwa (japoński)",
+        emoji: "Obrazek (emoji)", price: "Cena ($)", category: "Kategoria", add: "Dodaj produkt",
+        export: "Pobierz produkty (JSON)", import: "Wczytaj produkty (JSON)",
+        allProducts: "Wszystkie produkty", reset: "Przywróć oryginalne produkty", done: "Gotowe", saved: "Zapisano!",
+        del: "Usuń",
+        catAll: "Wszystkie", catFood: "Jedzenie i napoje", catClothes: "Ubrania", catToys: "Zabawki",
+        catSchool: "Szkoła", catTech: "Elektronika", catHome: "Dom",
+        yourTurn: "Twoja kolej — mów", computerTurn: "Posłuchaj komputera",
+        playerTurn: "Przekaż urządzenie!", sayIt: "Powiedz to", listen: "Posłuchaj", next: "Dalej →", skip: "Pomiń",
+        listening: "Słucham… mów teraz!", heardYou: "Powiedziałeś:",
+        great: "Świetnie! 🎉", goodJob: "Dobra robota! 👍", tryAgain: "Dobra próba — posłuchaj i spróbuj jeszcze raz!",
+        noSpeech: "Rozpoznawanie mowy nie działa w tej przeglądarce. Spróbuj w Chrome lub Edge — albo powiedz zdanie na głos i dotknij Dalej.",
+        micDenied: "Mikrofon jest zablokowany. Zezwól na dostęp do mikrofonu w przeglądarce i spróbuj ponownie.",
+        basketEmpty: "Koszyk jest pusty. Dotykaj produktów, aby je dodać!",
+        readyBtn: "Mam wszystko →",
+        customerChoosing: "Klient wybiera produkty…",
+        whoCustomer: "Klient", whoShopkeeper: "Sprzedawca", whoComputer: "Komputer",
+        turnCustomer: "🧺 Kolej klienta", turnShopkeeper: "🏪 Kolej sprzedawcy",
+        payPrompt: "Wybierz, ile pieniędzy dajesz:",
+        notEnough: "To za mało pieniędzy. Wybierz więcej!",
+        changePrompt: "Klient zapłacił {paid}. Razem jest {total}. Wybierz właściwą resztę:",
+        wrongChange: "Nie do końca — policz jeszcze raz!",
+        wellDone: "Brawo!", gameOverText: "Zakupy skończone! Twój wynik mówienia:",
+        playAgain: "Zagraj jeszcze raz", avgPron: "Średnia wymowa",
+        itemsBought: "Kupione produkty", changeOk: "Reszta policzona poprawnie",
+        starText1: "Dobry początek! Zagraj jeszcze raz i mów trochę głośniej i wolniej.",
+        starText2: "Bardzo dobre zakupy i mówienie!",
+        starText3: "Niesamowite! Robisz zakupy i mówisz jak zawodowiec!",
+        sayWord: "Powiedz:",
+        paidLine: "Klient daje {paid}."
+      },
+      ja: {
+        tagline: "英語でお買い物を学ぼう — 話して、聞いて、遊ぼう！",
+        admin: "管理者", adminPanel: "管理者パネル",
+        heroTitle: "English Mart へようこそ！",
+        heroText: "本物のお買い物をしながら英語を学ぶゲームです。商品を選んで、店員さんと話して、値段を聞いて、お金を払います。一人でも友達とでも遊べて、声に出して話す練習ができます！",
+        modeTitle: "1. 何人で遊ぶ？",
+        modeText: "2人プレイでは、1台の端末を交代で使います。一人がお客さん、もう一人が店員さんです。1人プレイでは、もう一方の役をコンピューターがします。",
+        mode1: "1人", mode1sub: "あなた + コンピューター",
+        mode2: "2人", mode2sub: "お客さん + 店員さん",
+        roleTitle: "2. どちらの役がいい？",
+        roleCustomer: "お客さん", roleCustomerSub: "買い物をする",
+        roleShopkeeper: "店員さん", roleShopkeeperSub: "ものを売る",
+        levelTitle: "レベル",
+        levelText: "かんたんは買い物リストが短いです。チャレンジは買う商品が多く、おつりの計算も難しくなります。",
+        levelEasy: "かんたん", levelEasySub: "商品2つ",
+        levelChallenge: "チャレンジ", levelChallengeSub: "商品4つ",
+        start: "買い物を始めよう！", practice: "単語の練習",
+        micNote: "発音練習にはマイクが必要です。音声認識は Chrome または Edge で一番よく動きます。",
+        phrasesTitle: "お店で使えるフレーズ",
+        back: "もどる", points: "ポイント",
+        missionTitle: "買い物リスト — この商品を買おう：",
+        basket: "かご", total: "合計",
+        practiceTitle: "単語を声に出して言ってみよう！",
+        practiceText: "🔊をタップすると単語が聞けます。次に🎤をタップして、英語で言ってみましょう。アプリが聞き取って発音を採点します。",
+        footer: "English Mart — 英語学習者のための、話す＆買い物ゲーム。",
+        adminLoginText: "商品と値段を管理するには、管理者パスワードを入力してください。",
+        password: "パスワード", wrongPass: "パスワードが違います。もう一度どうぞ。", logIn: "ログイン", cancel: "キャンセル",
+        adminText: "商品名（英語／ポーランド語／日本語）、値段、カテゴリーを編集できます。変更は今回の訪問の間、すぐにお店に反映されます。",
+        addProduct: "商品を追加", nameEn: "名前（英語）", namePl: "名前（ポーランド語）", nameJa: "名前（日本語）",
+        emoji: "絵（絵文字）", price: "値段（$）", category: "カテゴリー", add: "商品を追加",
+        export: "商品をダウンロード（JSON）", import: "商品を読み込む（JSON）",
+        allProducts: "すべての商品", reset: "元の商品に戻す", done: "完了", saved: "保存しました！",
+        del: "削除",
+        catAll: "全部", catFood: "食べ物・飲み物", catClothes: "服", catToys: "おもちゃ",
+        catSchool: "学校", catTech: "電子機器", catHome: "家",
+        yourTurn: "あなたの番 — 話してね", computerTurn: "コンピューターの声を聞こう",
+        playerTurn: "端末を渡してね！", sayIt: "言ってみる", listen: "聞く", next: "次へ →", skip: "スキップ",
+        listening: "聞き取り中… 今話して！", heardYou: "あなたの声：",
+        great: "すごい！ 🎉", goodJob: "よくできました！ 👍", tryAgain: "いい挑戦 — もう一度聞いて、もう一度言ってみよう！",
+        noSpeech: "このブラウザでは音声認識が使えません。Chrome か Edge で試してください。または声に出して言ってから「次へ」をタップしてください。",
+        micDenied: "マイクがブロックされています。ブラウザでマイクを許可して、もう一度試してください。",
+        basketEmpty: "かごは空です。商品をタップして入れよう！",
+        readyBtn: "全部そろった →",
+        customerChoosing: "お客さんが商品を選んでいます…",
+        whoCustomer: "お客さん", whoShopkeeper: "店員さん", whoComputer: "コンピューター",
+        turnCustomer: "🧺 お客さんの番", turnShopkeeper: "🏪 店員さんの番",
+        payPrompt: "いくら払うか選んでね：",
+        notEnough: "お金が足りません。もっと選んで！",
+        changePrompt: "お客さんは {paid} 払いました。合計は {total} です。正しいおつりを選んでね：",
+        wrongChange: "ちょっと違う — もう一度数えてみよう！",
+        wellDone: "よくできました！", gameOverText: "買い物が終わりました！発音のスコア：",
+        playAgain: "もう一度遊ぶ", avgPron: "発音の平均",
+        itemsBought: "買った商品", changeOk: "おつりが正しく計算できた",
+        starText1: "いいスタート！もう一度遊んで、少し大きな声でゆっくり話してみよう。",
+        starText2: "買い物も発音もとても上手！",
+        starText3: "すごい！プロのように買い物して話せたね！",
+        sayWord: "言ってみよう：",
+        paidLine: "お客さんが {paid} を渡しました。"
+      }
+    };
+
+    /* ================= PRODUCTS ================= */
+    var CATS = ["food","clothes","toys","school","tech","home"];
+    var CATKEY = { food:"catFood", clothes:"catClothes", toys:"catToys", school:"catSchool", tech:"catTech", home:"catHome" };
+    var DEFAULT_PRODUCTS = [
+      /* food */
+      {id:"apple", cat:"food", emoji:"🍎", en:"apple", pl:"jabłko", ja:"りんご", price:0.80, art:"an"},
+      {id:"banana", cat:"food", emoji:"🍌", en:"banana", pl:"banan", ja:"バナナ", price:0.60, art:"a"},
+      {id:"orange", cat:"food", emoji:"🍊", en:"orange", pl:"pomarańcza", ja:"オレンジ", price:0.90, art:"an"},
+      {id:"bread", cat:"food", emoji:"🍞", en:"bread", pl:"chleb", ja:"パン", price:1.50, art:"some"},
+      {id:"milk", cat:"food", emoji:"🥛", en:"milk", pl:"mleko", ja:"牛乳", price:1.20, art:"some"},
+      {id:"cheese", cat:"food", emoji:"🧀", en:"cheese", pl:"ser", ja:"チーズ", price:2.40, art:"some"},
+      {id:"egg", cat:"food", emoji:"🥚", en:"egg", pl:"jajko", ja:"たまご", price:0.50, art:"an"},
+      {id:"cake", cat:"food", emoji:"🍰", en:"cake", pl:"ciasto", ja:"ケーキ", price:3.50, art:"a"},
+      {id:"chocolate", cat:"food", emoji:"🍫", en:"chocolate", pl:"czekolada", ja:"チョコレート", price:1.80, art:"some"},
+      {id:"juice", cat:"food", emoji:"🧃", en:"juice", pl:"sok", ja:"ジュース", price:1.60, art:"some"},
+      {id:"carrot", cat:"food", emoji:"🥕", en:"carrot", pl:"marchewka", ja:"にんじん", price:0.70, art:"a"},
+      {id:"rice", cat:"food", emoji:"🍚", en:"rice", pl:"ryż", ja:"お米", price:2.00, art:"some"},
+      /* clothes */
+      {id:"tshirt", cat:"clothes", emoji:"👕", en:"T-shirt", pl:"koszulka", ja:"Tシャツ", price:8.00, art:"a"},
+      {id:"hat", cat:"clothes", emoji:"🧢", en:"cap", pl:"czapka", ja:"キャップ", price:5.50, art:"a"},
+      {id:"shoes", cat:"clothes", emoji:"👟", en:"shoes", pl:"buty", ja:"くつ", price:25.00, art:"some"},
+      {id:"socks", cat:"clothes", emoji:"🧦", en:"socks", pl:"skarpetki", ja:"くつした", price:3.00, art:"some"},
+      {id:"dress", cat:"clothes", emoji:"👗", en:"dress", pl:"sukienka", ja:"ワンピース", price:18.00, art:"a"},
+      {id:"jacket", cat:"clothes", emoji:"🧥", en:"jacket", pl:"kurtka", ja:"ジャケット", price:30.00, art:"a"},
+      {id:"gloves", cat:"clothes", emoji:"🧤", en:"gloves", pl:"rękawiczki", ja:"てぶくろ", price:6.50, art:"some"},
+      {id:"scarf", cat:"clothes", emoji:"🧣", en:"scarf", pl:"szalik", ja:"マフラー", price:7.00, art:"a"},
+      {id:"trousers", cat:"clothes", emoji:"👖", en:"trousers", pl:"spodnie", ja:"ズボン", price:15.00, art:"some"},
+      {id:"boots", cat:"clothes", emoji:"🥾", en:"boots", pl:"kozaki", ja:"ブーツ", price:28.00, art:"some"},
+      /* toys */
+      {id:"ball", cat:"toys", emoji:"⚽", en:"ball", pl:"piłka", ja:"ボール", price:4.50, art:"a"},
+      {id:"teddy", cat:"toys", emoji:"🧸", en:"teddy bear", pl:"miś", ja:"テディベア", price:9.00, art:"a"},
+      {id:"doll", cat:"toys", emoji:"🪆", en:"doll", pl:"lalka", ja:"にんぎょう", price:11.00, art:"a"},
+      {id:"toycar", cat:"toys", emoji:"🚗", en:"toy car", pl:"samochodzik", ja:"ミニカー", price:6.00, art:"a"},
+      {id:"puzzle", cat:"toys", emoji:"🧩", en:"puzzle", pl:"puzzle", ja:"パズル", price:7.50, art:"a"},
+      {id:"kite", cat:"toys", emoji:"🪁", en:"kite", pl:"latawiec", ja:"たこ", price:5.00, art:"a"},
+      {id:"robot", cat:"toys", emoji:"🤖", en:"robot", pl:"robot", ja:"ロボット", price:14.00, art:"a"},
+      {id:"blocks", cat:"toys", emoji:"🧱", en:"blocks", pl:"klocki", ja:"ブロック", price:10.00, art:"some"},
+      {id:"yoyo", cat:"toys", emoji:"🪀", en:"yo-yo", pl:"jojo", ja:"ヨーヨー", price:3.50, art:"a"},
+      {id:"train", cat:"toys", emoji:"🚂", en:"toy train", pl:"pociąg zabawka", ja:"おもちゃの電車", price:12.00, art:"a"},
+      /* school */
+      {id:"pencil", cat:"school", emoji:"✏️", en:"pencil", pl:"ołówek", ja:"えんぴつ", price:0.80, art:"a"},
+      {id:"pen", cat:"school", emoji:"🖊️", en:"pen", pl:"długopis", ja:"ペン", price:1.10, art:"a"},
+      {id:"notebook", cat:"school", emoji:"📓", en:"notebook", pl:"zeszyt", ja:"ノート", price:2.20, art:"a"},
+      {id:"book", cat:"school", emoji:"📖", en:"book", pl:"książka", ja:"本", price:6.80, art:"a"},
+      {id:"ruler", cat:"school", emoji:"📏", en:"ruler", pl:"linijka", ja:"じょうぎ", price:1.00, art:"a"},
+      {id:"eraser", cat:"school", emoji:"🧽", en:"eraser", pl:"gumka", ja:"消しゴム", price:0.60, art:"an"},
+      {id:"scissors", cat:"school", emoji:"✂️", en:"scissors", pl:"nożyczki", ja:"はさみ", price:2.60, art:"some"},
+      {id:"glue", cat:"school", emoji:"🫙", en:"glue", pl:"klej", ja:"のり", price:1.40, art:"some"},
+      {id:"backpack", cat:"school", emoji:"🎒", en:"backpack", pl:"plecak", ja:"リュック", price:20.00, art:"a"},
+      {id:"crayons", cat:"school", emoji:"🖍️", en:"crayons", pl:"kredki", ja:"クレヨン", price:3.20, art:"some"},
+      /* tech */
+      {id:"phone", cat:"tech", emoji:"📱", en:"phone", pl:"telefon", ja:"スマートフォン", price:99.00, art:"a"},
+      {id:"headphones", cat:"tech", emoji:"🎧", en:"headphones", pl:"słuchawki", ja:"ヘッドホン", price:19.00, art:"some"},
+      {id:"camera", cat:"tech", emoji:"📷", en:"camera", pl:"aparat", ja:"カメラ", price:59.00, art:"a"},
+      {id:"laptop", cat:"tech", emoji:"💻", en:"laptop", pl:"laptop", ja:"ノートパソコン", price:299.00, art:"a"},
+      {id:"watch", cat:"tech", emoji:"⌚", en:"watch", pl:"zegarek", ja:"腕時計", price:35.00, art:"a"},
+      {id:"tablet", cat:"tech", emoji:"📲", en:"tablet", pl:"tablet", ja:"タブレット", price:149.00, art:"a"},
+      {id:"console", cat:"tech", emoji:"🎮", en:"game console", pl:"konsola do gier", ja:"ゲーム機", price:199.00, art:"a"},
+      {id:"keyboard", cat:"tech", emoji:"⌨️", en:"keyboard", pl:"klawiatura", ja:"キーボード", price:25.00, art:"a"},
+      /* home */
+      {id:"cup", cat:"home", emoji:"☕", en:"cup", pl:"kubek", ja:"カップ", price:3.80, art:"a"},
+      {id:"plate", cat:"home", emoji:"🍽️", en:"plate", pl:"talerz", ja:"お皿", price:4.20, art:"a"},
+      {id:"chair", cat:"home", emoji:"🪑", en:"chair", pl:"krzesło", ja:"いす", price:22.00, art:"a"},
+      {id:"clock", cat:"home", emoji:"🕰️", en:"clock", pl:"zegar", ja:"掛け時計", price:16.00, art:"a"},
+      {id:"umbrella", cat:"home", emoji:"☂️", en:"umbrella", pl:"parasol", ja:"かさ", price:9.50, art:"an"},
+      {id:"towel", cat:"home", emoji:"🏖️", en:"towel", pl:"ręcznik", ja:"タオル", price:5.60, art:"a"},
+      {id:"soap", cat:"home", emoji:"🧼", en:"soap", pl:"mydło", ja:"せっけん", price:1.90, art:"some"},
+      {id:"toothbrush", cat:"home", emoji:"🪥", en:"toothbrush", pl:"szczoteczka do zębów", ja:"歯ブラシ", price:2.30, art:"a"}
+    ];
+    var products = DEFAULT_PRODUCTS.slice();
+
+    /* Useful phrases: en / pl / ja */
+    var PHRASES = [
+      {en:"Hello! How can I help you?", pl:"Dzień dobry! W czym mogę pomóc?", ja:"いらっしゃいませ！何をお探しですか？"},
+      {en:"Can I have an apple, please?", pl:"Czy mogę prosić jabłko?", ja:"りんごをください。"},
+      {en:"How much is it?", pl:"Ile to kosztuje?", ja:"いくらですか？"},
+      {en:"It is two dollars.", pl:"To kosztuje dwa dolary.", ja:"2ドルです。"},
+      {en:"Here you are.", pl:"Proszę bardzo (podając coś).", ja:"はい、どうぞ。"},
+      {en:"Can I pay by card?", pl:"Czy mogę zapłacić kartą?", ja:"カードで払えますか？"},
+      {en:"Here is your change.", pl:"Oto reszta.", ja:"おつりです。"},
+      {en:"Thank you very much!", pl:"Bardzo dziękuję!", ja:"ありがとうございます！"},
+      {en:"Goodbye! Have a nice day!", pl:"Do widzenia! Miłego dnia!", ja:"さようなら！良い一日を！"}
+    ];
+
+    /* ================= STATE & HELPERS ================= */
+    var lang = "en";
+    (function(){
+      var bl = (navigator.language || "en").toLowerCase();
+      if (bl.indexOf("ja") === 0) lang = "ja";
+      else if (bl.indexOf("pl") === 0) lang = "pl";
+      else lang = "en";
+    })();
+    function t(key){ return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
+    function $(id){ return document.getElementById(id); }
+    function money(n){ return "$" + n.toFixed(2); }
+    function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function prodName(p){ return p.en; }
+    function prodTr(p){ return lang === "pl" ? p.pl : (lang === "ja" ? p.ja : p.pl + " · " + p.ja); }
+    function byId(id){ for (var i=0;i<products.length;i++) if (products[i].id===id) return products[i]; return null; }
+    function phraseWithArt(p){
+      if (p.art === "some") return "some " + p.en;
+      if (p.art === "a") return "a " + p.en;
+      if (p.art === "an") return "an " + p.en;
+      return p.en;
+    }
+    function listPhrase(items){
+      var parts = items.map(phraseWithArt);
+      if (parts.length === 1) return parts[0];
+      if (parts.length === 2) return parts[0] + " and " + parts[1];
+      return parts.slice(0,-1).join(", ") + " and " + parts[parts.length-1];
+    }
+
+    /* ================= SPEECH ================= */
+    function speak(text, slow){
+      try{
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-GB"; u.rate = slow ? 0.65 : 0.88;
+        var voices = window.speechSynthesis.getVoices();
+        for (var i=0;i<voices.length;i++){ if (/^en[-_]/i.test(voices[i].lang)){ u.voice = voices[i]; break; } }
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    }
+    if ("speechSynthesis" in window){ try{ window.speechSynthesis.getVoices(); }catch(e){} }
+
+    function normalizeWords(s){
+      return s.toLowerCase().replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim().split(" ").filter(Boolean);
+    }
+    function scoreSpeech(target, heard){
+      var tw = normalizeWords(target), hw = normalizeWords(heard);
+      var used = {}, matched = [], ti, hi;
+      /* greedy ordered match */
+      var hIndex = 0;
+      for (ti=0; ti<tw.length; ti++){
+        var found = -1;
+        for (hi=hIndex; hi<hw.length; hi++){ if (hw[hi] === tw[ti]){ found = hi; break; } }
+        if (found === -1){ for (hi=0; hi<hIndex; hi++){ if (hw[hi] === tw[ti] && !used[hi]){ found = hi; break; } } }
+        if (found >= 0){ matched.push(true); used[found]=true; if (found>=hIndex) hIndex = found+1; }
+        else matched.push(false);
+      }
+      var ok = matched.filter(Boolean).length;
+      return { score: tw.length ? Math.round(ok/tw.length*100) : 0, matched: matched, words: tw };
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var activeRec = null;
+    function listenOnce(onResult, onError){
+      if (!SR){ onError("unsupported"); return null; }
+      var rec;
+      try{ rec = new SR(); }catch(e){ onError("unsupported"); return null; }
+      rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
+      var done = false;
+      rec.onresult = function(ev){
+        done = true;
+        var txt = ev.results[0][0].transcript || "";
+        onResult(txt);
+      };
+      rec.onerror = function(ev){ if (!done){ done = true; onError(ev.error || "error"); } };
+      rec.onend = function(){ if (activeRec === rec) activeRec = null; };
+      try{ rec.start(); }catch(e){ onError("error"); return null; }
+      activeRec = rec;
+      return rec;
+    }
+
+    /* ================= LANGUAGE UI ================= */
+    function applyLang(){
+      document.documentElement.lang = lang;
+      var nodes = document.querySelectorAll("[data-i18n]");
+      for (var i=0;i<nodes.length;i++){
+        var k = nodes[i].getAttribute("data-i18n");
+        if (I18N[lang][k]) nodes[i].textContent = I18N[lang][k];
+      }
+      var lb = document.querySelectorAll(".lang-switch button");
+      for (var j=0;j<lb.length;j++) lb[j].classList.toggle("active", lb[j].getAttribute("data-lang") === lang);
+      renderPhrases(); renderCatTabs($("catTabs"), state.cat, "shop"); renderCatTabs($("practiceTabs"), state.practiceCat, "practice");
+      renderShop(); renderPractice(); renderAdminCats();
+      if (!$("view-game").classList.contains("hidden")){ renderMission(); renderBasket(); updateTurnPill(); }
+    }
+    document.querySelector(".lang-switch").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-lang]"); if (!b) return;
+      lang = b.getAttribute("data-lang"); applyLang();
+    });
+
+    function renderPhrases(){
+      var html = "";
+      PHRASES.forEach(function(p, i){
+        var tr = lang === "pl" ? p.pl : (lang === "ja" ? p.ja : p.pl + " · " + p.ja);
+        html += '<div class="phrase-row"><span class="phrase-en">' + esc(p.en) + '</span>' +
+          '<span class="phrase-tr">' + esc(tr) + '</span>' +
+          '<button type="button" class="icon-btn" data-phrase="' + i + '" aria-label="Listen">🔊</button></div>';
+      });
+      $("phraseList").innerHTML = html;
+    }
+    $("phraseList").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-phrase]"); if (!b) return;
+      speak(PHRASES[+b.getAttribute("data-phrase")].en, false);
+    });
+
+    /* ================= SETUP CHOICES ================= */
+    var setup = { mode: 1, role: "customer", level: "easy" };
+    function choiceGroup(id, attr, cb){
+      $(id).addEventListener("click", function(e){
+        var b = e.target.closest("button[data-" + attr + "]"); if (!b) return;
+        var kids = $(id).querySelectorAll("button");
+        for (var i=0;i<kids.length;i++) kids[i].classList.remove("selected");
+        b.classList.add("selected"); cb(b.getAttribute("data-" + attr));
+      });
+    }
+    choiceGroup("modeChoices", "mode", function(v){
+      setup.mode = +v;
+      $("roleBlock").classList.toggle("hidden", setup.mode === 2);
+    });
+    choiceGroup("roleChoices", "role", function(v){ setup.role = v; });
+    choiceGroup("levelChoices", "level", function(v){ setup.level = v; });
+
+    function showView(name){
+      ["home","game","practice"].forEach(function(v){
+        $("view-" + v).classList.toggle("hidden", v !== name);
+      });
+      window.scrollTo(0,0);
+    }
+
+    /* ================= SHOP RENDERING ================= */
+    var state = {
+      cat: "all", practiceCat: "all",
+      playing: false, basket: {}, list: [], steps: [], stepIdx: 0,
+      score: 0, pronScores: [], paid: 0, changeGiven: null, finished: false
+    };
+    function renderCatTabs(container, active, kind){
+      if (!container) return;
+      var html = '<button type="button" class="cat-tab' + (active==="all" ? " active" : "") + '" data-cat="all">' + esc(t("catAll")) + '</button>';
+      CATS.forEach(function(c){
+        html += '<button type="button" class="cat-tab' + (active===c ? " active" : "") + '" data-cat="' + c + '">' + esc(t(CATKEY[c])) + '</button>';
+      });
+      container.innerHTML = html;
+      container.setAttribute("data-kind", kind);
+    }
+    function catTabHandler(kind){
+      return function(e){
+        var b = e.target.closest("button[data-cat]"); if (!b) return;
+        if (kind === "shop"){ state.cat = b.getAttribute("data-cat"); renderCatTabs($("catTabs"), state.cat, "shop"); renderShop(); }
+        else { state.practiceCat = b.getAttribute("data-cat"); renderCatTabs($("practiceTabs"), state.practiceCat, "practice"); renderPractice(); }
+      };
+    }
+    $("catTabs").addEventListener("click", catTabHandler("shop"));
+    $("practiceTabs").addEventListener("click", catTabHandler("practice"));
+
+    function basketQty(id){ return state.basket[id] || 0; }
+    function basketItems(){
+      var out = [];
+      for (var id in state.basket){ if (state.basket[id] > 0){ var p = byId(id); if (p) for (var i=0;i<state.basket[id];i++) out.push(p); } }
+      return out;
+    }
+    function basketTotal(){
+      return basketItems().reduce(function(s,p){ return s + p.price; }, 0);
+    }
+    function pickingAllowed(){
+      return state.playing && state.steps[state.stepIdx] && state.steps[state.stepIdx].type === "pick";
+    }
+    function humanIs(role){
+      if (!state.playing) return true;
+      if (setup.mode === 2) return true;
+      return setup.role === role;
+    }
+
+    function renderShop(){
+      var grid = $("productGrid"); if (!grid) return;
+      var listIds = state.list.map(function(p){ return p.id; });
+      var html = "";
+      products.forEach(function(p){
+        if (state.cat !== "all" && p.cat !== state.cat) return;
+        var q = basketQty(p.id);
+        html += '<button type="button" class="product' + (listIds.indexOf(p.id) >= 0 ? " in-list" : "") + '" data-add="' + p.id + '">' +
+          (q ? '<span class="qty-badge">' + q + '</span>' : "") +
+          '<span class="p-emoji">' + esc(p.emoji) + '</span>' +
+          '<span class="p-name">' + esc(p.en) + '</span>' +
+          '<span class="p-tr">' + esc(prodTr(p)) + '</span>' +
+          '<span class="p-price">' + money(p.price) + '</span></button>';
+      });
+      grid.innerHTML = html || '<p class="muted" style="font-weight:700">—</p>';
+    }
+    $("productGrid").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-add]"); if (!b) return;
+      if (!pickingAllowed() || !humanIs("customer")) return;
+      var id = b.getAttribute("data-add");
+      state.basket[id] = basketQty(id) + 1;
+      var p = byId(id); if (p) speak(p.en, false);
+      renderShop(); renderBasket(); renderMission();
+    });
+
+    function renderMission(){
+      var ul = $("missionList"); if (!ul) return;
+      ul.innerHTML = state.list.map(function(p){
+        var done = basketQty(p.id) > 0;
+        return '<li class="' + (done ? "done" : "") + '">' + esc(p.emoji) + " " + esc(p.en) + " — " + money(p.price) + (done ? " ✓" : "") + '</li>';
+      }).join("");
+    }
+    function renderBasket(){
+      var box = $("basketItems"); if (!box) return;
+      var ids = Object.keys(state.basket).filter(function(id){ return state.basket[id] > 0; });
+      if (!ids.length){
+        box.innerHTML = '<p class="basket-empty">' + esc(t("basketEmpty")) + '</p>';
+      } else {
+        box.innerHTML = ids.map(function(id){
+          var p = byId(id); if (!p) return "";
+          var editable = pickingAllowed() && humanIs("customer");
+          return '<div class="basket-item"><span class="b-emoji">' + esc(p.emoji) + '</span>' +
+            '<span class="b-name">' + esc(p.en) + ' × ' + state.basket[id] + '<br><span class="muted">' + money(p.price * state.basket[id]) + '</span></span>' +
+            (editable ? '<span class="b-btns"><button type="button" data-dec="' + id + '" aria-label="minus">−</button><button type="button" data-inc="' + id + '" aria-label="plus">+</button></span>' : "") +
+            '</div>';
+        }).join("");
+      }
+      $("basketTotal").textContent = money(basketTotal());
+      var act = $("basketAction");
+      if (pickingAllowed() && humanIs("customer")){
+        act.innerHTML = '<button type="button" class="btn big" id="readyBtn" style="width:100%;margin-top:12px">' + esc(t("readyBtn")) + '</button>';
+        $("readyBtn").addEventListener("click", function(){
+          if (!basketItems().length) return;
+          advance();
+        });
+      } else { act.innerHTML = ""; }
+    }
+    $("basketItems").addEventListener("click", function(e){
+      var inc = e.target.closest("button[data-inc]"), dec = e.target.closest("button[data-dec]");
+      if (inc){ var i1 = inc.getAttribute("data-inc"); state.basket[i1] = basketQty(i1) + 1; }
+      else if (dec){ var i2 = dec.getAttribute("data-dec"); state.basket[i2] = Math.max(0, basketQty(i2) - 1); }
+      else return;
+      renderShop(); renderBasket(); renderMission();
+    });
+
+    /* ================= PRACTICE ================= */
+    function renderPractice(){
+      var grid = $("practiceGrid"); if (!grid) return;
+      var html = "";
+      products.forEach(function(p){
+        if (state.practiceCat !== "all" && p.cat !== state.practiceCat) return;
+        html += '<div class="card practice-card">' +
+          '<span class="p-emoji">' + esc(p.emoji) + '</span>' +
+          '<span class="p-en">' + esc(phraseWithArt(p)) + '</span>' +
+          '<span class="p-trs">' + esc(p.pl) + " · " + esc(p.ja) + '</span>' +
+          '<span class="row">' +
+            '<button type="button" class="icon-btn" data-listen="' + p.id + '" aria-label="Listen">🔊</button>' +
+            '<button type="button" class="icon-btn" data-say="' + p.id + '" aria-label="Say it" style="border-color:var(--accent)">🎤</button>' +
+          '</span><span class="mini-score" id="ps-' + p.id + '"></span></div>';
+      });
+      grid.innerHTML = html;
+    }
+    $("practiceGrid").addEventListener("click", function(e){
+      var lb = e.target.closest("button[data-listen]");
+      if (lb){ speak(phraseWithArt(byId(lb.getAttribute("data-listen"))), false); return; }
+      var sb = e.target.closest("button[data-say]");
+      if (!sb) return;
+      var p = byId(sb.getAttribute("data-say")); if (!p) return;
+      var out = $("ps-" + p.id);
+      var target = phraseWithArt(p);
+      if (!SR){ out.textContent = "🎤 " + t("noSpeech"); out.style.color = "var(--bad)"; return; }
+      out.textContent = "🎤 " + t("listening"); out.style.color = "var(--ink)";
+      listenOnce(function(heard){
+        var r = scoreSpeech(target, heard);
+        out.textContent = r.score + "% — " + (r.score >= 80 ? t("great") : (r.score >= 50 ? t("goodJob") : t("tryAgain")));
+        out.style.color = r.score >= 50 ? "var(--good)" : "var(--bad)";
+      }, function(err){
+        out.textContent = err === "not-allowed" ? t("micDenied") : t("noSpeech");
+        out.style.color = "var(--bad)";
+      });
+    });
+    $("openPractice").addEventListener("click", function(){ showView("practice"); });
+    $("quitPractice").addEventListener("click", function(){ showView("home"); });
+
+    /* ================= GAME FLOW ================= */
+    function pickList(n){
+      var pool = products.slice(), out = [];
+      while (out.length < n && pool.length){
+        var i = Math.floor(Math.random() * pool.length);
+        out.push(pool.splice(i,1)[0]);
+      }
+      return out;
+    }
+    function buildSteps(){
+      var total = basketTotal();
+      var change = Math.round((state.paid - total) * 100) / 100;
+      var steps = [
+        { type:"say", role:"shopkeeper", text:"Hello! Welcome to English Mart! How can I help you?" },
+        { type:"pick" },
+        { type:"say", role:"customer", dynamic:"ask" },
+        { type:"say", role:"shopkeeper", text:"Of course! Here you are." },
+        { type:"say", role:"customer", text:"How much is it?" },
+        { type:"say", role:"shopkeeper", dynamic:"price" },
+        { type:"pay" },
+        { type:"say", role:"customer", text:"Here you are." },
+        { type:"change" },
+        { type:"say", role:"shopkeeper", dynamic:"thanks" },
+        { type:"say", role:"customer", text:"Thank you! Goodbye!" },
+        { type:"say", role:"shopkeeper", text:"Goodbye! Have a nice day!" },
+        { type:"finish" }
+      ];
+      return steps;
+    }
+    function stepText(st){
+      if (!st) return "";
+      if (st.dynamic === "ask") return "Can I have " + listPhrase(basketItemsUnique()) + ", please?";
+      if (st.dynamic === "price") return "That is " + money(basketTotal()) + ".";
+      if (st.dynamic === "thanks"){
+        var change = Math.round((state.paid - basketTotal()) * 100) / 100;
+        return change > 0 ? ("Thank you! Here is your change: " + money(change) + ".") : "Thank you very much!";
+      }
+      return st.text || "";
+    }
+    function basketItemsUnique(){
+      var seen = {}, out = [];
+      basketItems().forEach(function(p){ if (!seen[p.id]){ seen[p.id] = true; out.push(p); } });
+      return out;
+    }
+    function roleName(role){
+      if (setup.mode === 1 && setup.role !== role) return t("whoComputer");
+      return role === "customer" ? t("whoCustomer") : t("whoShopkeeper");
+    }
+    function addBubble(role, text, isSystem){
+      var chat = $("chatBox");
+      var div = document.createElement("div");
+      if (isSystem){ div.className = "bubble system"; div.textContent = text; }
+      else {
+        div.className = "bubble " + role;
+        div.innerHTML = '<span class="who">' + esc(roleName(role)) + '</span>' + esc(text);
+      }
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+    function updateTurnPill(){
+      var st = state.steps[state.stepIdx];
+      var pill = $("turnPill");
+      if (!st || st.type === "finish"){ pill.textContent = "🎉"; return; }
+      var role = st.role || (st.type === "pick" || st.type === "pay" ? "customer" : "shopkeeper");
+      pill.textContent = role === "customer" ? t("turnCustomer") : t("turnShopkeeper");
+    }
+    function addScore(n){ state.score += n; $("scoreVal").textContent = state.score; }
+
+    function startGame(){
+      state.playing = true; state.finished = false;
+      state.basket = {}; state.score = 0; state.pronScores = [];
+      state.paid = 0; state.changeGiven = null;
+      $("scoreVal").textContent = "0";
+      state.list = pickList(setup.level === "challenge" ? 4 : 2);
+      state.steps = buildSteps(); state.stepIdx = 0;
+      $("chatBox").innerHTML = "";
+      $("resultsBox").classList.add("hidden");
+      $("shopBox").classList.remove("hidden");
+      showView("game");
+      renderMission(); renderShop(); renderBasket();
+      runStep();
+    }
+    $("startGame").addEventListener("click", startGame);
+    $("quitGame").addEventListener("click", function(){
+      state.playing = false;
+      if (window.speechSynthesis) try{ window.speechSynthesis.cancel(); }catch(e){}
+      if (activeRec) try{ activeRec.stop(); }catch(e){}
+      showView("home");
+    });
+
+    function advance(){
+      state.stepIdx++;
+      if (state.stepIdx >= state.steps.length){ finishGame(); return; }
+      runStep();
+    }
+    function runStep(){
+      var st = state.steps[state.stepIdx];
+      updateTurnPill(); renderBasket(); renderShop(); renderMission();
+      var sayBox = $("sayBox");
+      var dlg = document.querySelector(".dialogue");
+      if (dlg && dlg.scrollIntoView){
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function(){ dlg.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, 60);
+      }
+      if (!st) return;
+      if (st.type === "finish"){ finishGame(); return; }
+
+      if (st.type === "pick"){
+        sayBox.innerHTML = "";
+        if (humanIs("customer")){
+          addBubble(null, "🛍️ " + (setup.mode === 2 ? t("playerTurn") + " " : "") + t("missionTitle"), true);
+        } else {
+          addBubble(null, "🤖 " + t("customerChoosing"), true);
+          setTimeout(function(){
+            state.list.forEach(function(p){ state.basket[p.id] = 1; });
+            renderShop(); renderBasket(); renderMission();
+            setTimeout(advance, 700);
+          }, 1400);
+        }
+        return;
+      }
+
+      if (st.type === "pay"){
+        sayBox.innerHTML = "";
+        renderPay(sayBox);
+        return;
+      }
+      if (st.type === "change"){
+        sayBox.innerHTML = "";
+        renderChange(sayBox);
+        return;
+      }
+
+      /* say step */
+      var text = stepText(st);
+      var mine = humanIs(st.role);
+      if (!mine){
+        addBubble(st.role, text, false);
+        speak(text, false);
+        sayBox.innerHTML = '<div class="say-label">' + esc(t("computerTurn")) + '</div>' +
+          '<div class="say-actions">' +
+            '<button type="button" class="btn secondary" id="replayBtn">🔊 ' + esc(t("listen")) + '</button>' +
+            '<button type="button" class="btn" id="nextBtn">' + esc(t("next")) + '</button>' +
+          '</div>';
+        $("replayBtn").addEventListener("click", function(){ speak(text, false); });
+        $("nextBtn").addEventListener("click", advance);
+        return;
+      }
+      /* human line */
+      sayBox.innerHTML =
+        '<div class="say-label">' + (setup.mode === 2 ? esc(t("playerTurn")) + " · " : "") + esc(t("yourTurn")) + " — " + esc(roleName(st.role)) + '</div>' +
+        '<div class="say-target" id="sayTarget">' + esc(text) + '</div>' +
+        '<div class="say-actions">' +
+          '<button type="button" class="btn secondary" id="listenBtn">🔊 ' + esc(t("listen")) + '</button>' +
+          '<button type="button" class="btn secondary" id="slowBtn">🐢</button>' +
+          '<button type="button" class="btn mic-btn" id="micBtn">🎤 ' + esc(t("sayIt")) + '</button>' +
+          '<button type="button" class="btn" id="nextBtn2" disabled>' + esc(t("next")) + '</button>' +
+          '<button type="button" class="btn secondary" id="skipBtn">' + esc(t("skip")) + '</button>' +
+        '</div>' +
+        '<div class="heard hidden" id="heardBox"></div>' +
+        '<div class="feedback hidden" id="fbBox"></div>';
+      $("listenBtn").addEventListener("click", function(){ speak(text, false); });
+      $("slowBtn").addEventListener("click", function(){ speak(text, true); });
+      $("skipBtn").addEventListener("click", function(){ addBubble(st.role, text, false); advance(); });
+      $("nextBtn2").addEventListener("click", function(){ addBubble(st.role, text, false); advance(); });
+      var micBtn = $("micBtn");
+      micBtn.addEventListener("click", function(){
+        var heardBox = $("heardBox"), fbBox = $("fbBox");
+        if (!SR){
+          heardBox.classList.remove("hidden");
+          heardBox.textContent = t("noSpeech");
+          $("nextBtn2").disabled = false;
+          return;
+        }
+        micBtn.classList.add("listening");
+        micBtn.textContent = "🎤 " + t("listening");
+        listenOnce(function(heard){
+          micBtn.classList.remove("listening");
+          micBtn.innerHTML = "🎤 " + esc(t("sayIt"));
+          var r = scoreSpeech(text, heard);
+          state.pronScores.push(r.score);
+          addScore(r.score);
+          var target = $("sayTarget");
+          target.innerHTML = r.words.map(function(w, i){
+            return '<span class="' + (r.matched[i] ? "w-ok" : "w-bad") + '">' + esc(w) + '</span>';
+          }).join(" ");
+          heardBox.classList.remove("hidden");
+          heardBox.innerHTML = esc(t("heardYou")) + ' <span class="score">' + esc(heard) + '</span> · <span class="score">' + r.score + '%</span>';
+          fbBox.classList.remove("hidden");
+          fbBox.textContent = r.score >= 80 ? t("great") : (r.score >= 50 ? t("goodJob") : t("tryAgain"));
+          fbBox.className = "feedback " + (r.score >= 80 ? "good" : (r.score >= 50 ? "mid" : "bad"));
+          $("nextBtn2").disabled = false;
+        }, function(err){
+          micBtn.classList.remove("listening");
+          micBtn.innerHTML = "🎤 " + esc(t("sayIt"));
+          heardBox.classList.remove("hidden");
+          heardBox.textContent = err === "not-allowed" ? t("micDenied") : t("noSpeech");
+          $("nextBtn2").disabled = false;
+        });
+      });
+    }
+
+    function renderPay(box){
+      var total = basketTotal();
+      if (!humanIs("customer")){
+        var options = [total, Math.ceil(total/5)*5, Math.ceil(total/10)*10, Math.ceil(total/20)*20];
+        var paid = options[Math.floor(Math.random()*options.length)];
+        if (paid < total) paid = total;
+        state.paid = Math.round(paid*100)/100;
+        addBubble(null, "💵 " + t("paidLine").replace("{paid}", money(state.paid)), true);
+        setTimeout(advance, 900);
+        return;
+      }
+      var opts = [];
+      [total, Math.ceil(total/5)*5, Math.ceil(total/10)*10, Math.ceil(total/20)*20, total + 2].forEach(function(v){
+        v = Math.round(v*100)/100;
+        if (v >= total && opts.indexOf(v) === -1) opts.push(v);
+      });
+      opts.sort(function(a,b){ return a-b; });
+      var html = '<div class="say-label">💵 ' + esc(t("payPrompt")) + ' (' + esc(t("total")) + ': ' + money(total) + ')</div><div class="money-row">';
+      opts.forEach(function(v){ html += '<button type="button" class="money-btn" data-pay="' + v + '">' + money(v) + '</button>'; });
+      html += '</div><div class="feedback hidden" id="payFb"></div>';
+      box.innerHTML = html;
+      box.querySelector(".money-row").addEventListener("click", function(e){
+        var b = e.target.closest("button[data-pay]"); if (!b) return;
+        var v = parseFloat(b.getAttribute("data-pay"));
+        if (v < total){
+          var fb = $("payFb"); fb.classList.remove("hidden"); fb.textContent = t("notEnough"); fb.className = "feedback bad";
+          b.classList.add("wrong-pick"); return;
+        }
+        state.paid = v; addScore(10);
+        advance();
+      });
+    }
+
+    function renderChange(box){
+      var total = basketTotal();
+      var change = Math.round((state.paid - total) * 100) / 100;
+      if (change <= 0){ state.changeGiven = true; advance(); return; }
+      if (!humanIs("shopkeeper")){ state.changeGiven = true; setTimeout(advance, 400); return; }
+      var opts = [change];
+      [change + 1, change + 2, Math.max(0.5, change - 1), change + 5].forEach(function(v){
+        v = Math.round(v*100)/100;
+        if (v !== change && opts.indexOf(v) === -1 && opts.length < 3) opts.push(v);
+      });
+      opts.sort(function(){ return Math.random() - 0.5; });
+      var prompt = t("changePrompt").replace("{paid}", money(state.paid)).replace("{total}", money(total));
+      var html = '<div class="say-label">🪙 ' + esc(prompt) + '</div><div class="money-row">';
+      opts.forEach(function(v){ html += '<button type="button" class="money-btn" data-change="' + v + '">' + money(v) + '</button>'; });
+      html += '</div><div class="feedback hidden" id="chFb"></div>';
+      box.innerHTML = html;
+      box.querySelector(".money-row").addEventListener("click", function(e){
+        var b = e.target.closest("button[data-change]"); if (!b) return;
+        var v = parseFloat(b.getAttribute("data-change"));
+        var fb = $("chFb");
+        if (Math.abs(v - change) > 0.001){
+          fb.classList.remove("hidden"); fb.textContent = t("wrongChange"); fb.className = "feedback bad";
+          b.classList.add("wrong-pick"); return;
+        }
+        state.changeGiven = true; addScore(20);
+        fb.classList.remove("hidden"); fb.textContent = t("wellDone"); fb.className = "feedback good";
+        setTimeout(advance, 800);
+      });
+    }
+
+    function finishGame(){
+      state.playing = false; state.finished = true;
+      $("sayBox").innerHTML = "";
+      $("basketAction").innerHTML = "";
+      updateTurnPill();
+      var avg = state.pronScores.length ? Math.round(state.pronScores.reduce(function(a,b){ return a+b; },0) / state.pronScores.length) : 0;
+      var bought = state.list.filter(function(p){ return basketQty(p.id) > 0; }).length;
+      var stars = 1;
+      if (avg >= 55 && bought === state.list.length) stars = 2;
+      if (avg >= 80 && bought === state.list.length && state.changeGiven !== false) stars = 3;
+      addScore(stars * 10);
+      var starStr = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+      var box = $("resultsBox");
+      box.classList.remove("hidden");
+      box.innerHTML = '<div class="stars">' + starStr + '</div>' +
+        '<h2>' + esc(t("wellDone")) + '</h2>' +
+        '<div class="big-score">⭐ ' + esc(t("points")) + ': ' + state.score + '</div>' +
+        '<p>' + esc(t("gameOverText")) + ' <b>' + avg + '%</b> (' + esc(t("avgPron")) + ')</p>' +
+        '<p>' + esc(t("itemsBought")) + ': <b>' + bought + ' / ' + state.list.length + '</b>' +
+        (state.changeGiven ? ' · ' + esc(t("changeOk")) + ' ✓' : '') + '</p>' +
+        '<p>' + esc(t("starText" + stars)) + '</p>' +
+        '<button type="button" class="btn big" id="againBtn">🔁 ' + esc(t("playAgain")) + '</button> ' +
+        '<button type="button" class="btn big secondary" id="homeBtn">' + esc(t("back")) + '</button>';
+      $("againBtn").addEventListener("click", startGame);
+      $("homeBtn").addEventListener("click", function(){ showView("home"); });
+      box.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+
+    /* ================= ADMIN ================= */
+    var adminAuthed = false;
+    $("adminOpen").addEventListener("click", function(){
+      $("adminOverlay").classList.remove("hidden");
+      $("adminErr").classList.add("hidden");
+      $("adminLogin").classList.toggle("hidden", adminAuthed);
+      $("adminMain").classList.toggle("hidden", !adminAuthed);
+      if (adminAuthed) renderAdminList();
+      else setTimeout(function(){ $("adminPass").focus(); }, 50);
+    });
+    function closeAdmin(){ $("adminOverlay").classList.add("hidden"); }
+    document.querySelectorAll("[data-close-admin]").forEach(function(b){ b.addEventListener("click", closeAdmin); });
+    $("adminOverlay").addEventListener("click", function(e){ if (e.target === $("adminOverlay")) closeAdmin(); });
+    function tryLogin(){
+      if ($("adminPass").value === "1234"){
+        adminAuthed = true;
+        $("adminLogin").classList.add("hidden");
+        $("adminMain").classList.remove("hidden");
+        $("adminPass").value = "";
+        renderAdminList(); renderAdminCats();
+      } else {
+        $("adminErr").classList.remove("hidden");
+      }
+    }
+    $("adminLoginBtn").addEventListener("click", tryLogin);
+    $("adminPass").addEventListener("keydown", function(e){ if (e.key === "Enter") tryLogin(); });
+
+    function renderAdminCats(){
+      var sel = $("npCat"); if (!sel) return;
+      var cur = sel.value;
+      sel.innerHTML = CATS.map(function(c){ return '<option value="' + c + '">' + esc(t(CATKEY[c])) + '</option>'; }).join("");
+      if (cur) sel.value = cur;
+    }
+    function renderAdminList(){
+      var box = $("adminList"); if (!box) return;
+      box.innerHTML = products.map(function(p){
+        return '<div class="admin-item"><span class="a-emoji">' + esc(p.emoji) + '</span>' +
+          '<input data-f="en" data-id="' + p.id + '" value="' + esc(p.en) + '" aria-label="EN" />' +
+          '<input data-f="pl" data-id="' + p.id + '" value="' + esc(p.pl) + '" aria-label="PL" />' +
+          '<input data-f="ja" data-id="' + p.id + '" value="' + esc(p.ja) + '" aria-label="JA" />' +
+          '<input class="a-price" data-f="price" data-id="' + p.id + '" type="number" min="0" step="0.1" value="' + p.price + '" aria-label="$" />' +
+          '<button type="button" class="del" data-del="' + p.id + '">' + esc(t("del")) + '</button></div>';
+      }).join("");
+    }
+    $("adminList").addEventListener("change", function(e){
+      var inp = e.target.closest("input[data-id]"); if (!inp) return;
+      var p = byId(inp.getAttribute("data-id")); if (!p) return;
+      var f = inp.getAttribute("data-f");
+      if (f === "price"){ var v = parseFloat(inp.value); if (!isNaN(v) && v >= 0) p.price = Math.round(v*100)/100; }
+      else p[f] = inp.value;
+      flashSaved(); renderShop(); renderPractice();
+    });
+    $("adminList").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-del]"); if (!b) return;
+      var id = b.getAttribute("data-del");
+      products = products.filter(function(p){ return p.id !== id; });
+      renderAdminList(); renderShop(); renderPractice(); flashSaved();
+    });
+    function flashSaved(){
+      var ok = $("adminOk"); ok.classList.remove("hidden");
+      setTimeout(function(){ ok.classList.add("hidden"); }, 1200);
+    }
+    $("addProductBtn").addEventListener("click", function(){
+      var en = $("npEn").value.trim(); if (!en) { $("npEn").focus(); return; }
+      var price = parseFloat($("npPrice").value);
+      products.push({
+        id: "p" + Date.now(), cat: $("npCat").value || "food",
+        emoji: $("npEmoji").value.trim() || "🛍️",
+        en: en, pl: $("npPl").value.trim() || en, ja: $("npJa").value.trim() || en,
+        price: (!isNaN(price) && price > 0) ? Math.round(price*100)/100 : 1.00,
+        art: "a"
+      });
+      $("npEn").value = ""; $("npPl").value = ""; $("npJa").value = ""; $("npEmoji").value = ""; $("npPrice").value = "";
+      renderAdminList(); renderShop(); renderPractice(); flashSaved();
+    });
+    $("exportBtn").addEventListener("click", function(){
+      var blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "english-mart-products.json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 300);
+    });
+    $("importFile").addEventListener("change", function(e){
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function(){
+        try{
+          var data = JSON.parse(r.result);
+          if (Array.isArray(data) && data.length && data[0].en && data[0].price !== undefined){
+            products = data.map(function(p, i){
+              return { id: p.id || ("imp" + i), cat: CATS.indexOf(p.cat) >= 0 ? p.cat : "food",
+                emoji: p.emoji || "🛍️", en: String(p.en), pl: String(p.pl || p.en), ja: String(p.ja || p.en),
+                price: Math.max(0, parseFloat(p.price) || 0), art: ["a","an","some"].indexOf(p.art) >= 0 ? p.art : "a" };
+            });
+            renderAdminList(); renderShop(); renderPractice(); flashSaved();
+          }
+        }catch(err){}
+        e.target.value = "";
+      };
+      r.readAsText(f);
+    });
+    $("resetBtn").addEventListener("click", function(){
+      products = DEFAULT_PRODUCTS.slice();
+      renderAdminList(); renderShop(); renderPractice(); flashSaved();
+    });
+
+    /* ================= INIT ================= */
+    applyLang();
+    </script>
+  </body>
+</html>
